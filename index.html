@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title_home">JASA Store - Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/data/products.js"></script>
+    <script defer src="js/ai.js"></script>
+    <script defer src="js/app.js"></script>
+    <script defer src="js/pages/index.js"></script>
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%230e63ff'/%3E%3Cstop offset='1' stop-color='%231b2b6f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M145 95h40v140q0 35-19 56q-19 22-53 22q-16 0-30-4v-35q13 5 28 5q20 0 27-12t7-36V95zM214 308q28 23 67 23q34 0 54-20t20-50q0-29-17-47t-47-29l-20-8q-16-6-23-13t-7-18q0-14 11-22t29-8q28 0 49 14v-34q-22-12-52-12q-33 0-54 17t-21 46q0 25 15 41t44 26l20 7q20 7 30 17t10 24q0 17-12 27t-33 10q-33 0-62-23v-36z'/%3E%3Ctext x='200' y='360' text-anchor='middle' font-family='Inter, Arial' font-size='64' font-weight='800' fill='url(%23g)'%3EJASA%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23cfe0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M145 95h40v140q0 35-19 56q-19 22-53 22q-16 0-30-4v-35q13 5 28 5q20 0 27-12t7-36V95zM214 308q28 23 67 23q34 0 54-20t20-50q0-29-17-47t-47-29l-20-8q-16-6-23-13t-7-18q0-14 11-22t29-8q28 0 49 14v-34q-22-12-52-12q-33 0-54 17t-21 46q0 25 15 41t44 26l20 7q20 7 30 17t10 24q0 17-12 27t-33 10q-33 0-62-23v-36z'/%3E%3Ctext x='200' y='360' text-anchor='middle' font-family='Inter, Arial' font-size='64' font-weight='800' fill='url(%23g)'%3EJASA%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Venta de computadoras y accesorios - TechStore">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">
+                <svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" aria-label="JASA logo">
+                    <defs>
+                        <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0" stop-color="#0e63ff"/>
+                            <stop offset="1" stop-color="#1b2b6f"/>
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(0,0) scale(0.28)">
+                        <path fill="url(#g2)" d="M145 95h40v140q0 35-19 56q-19 22-53 22q-16 0-30-4v-35q13 5 28 5q20 0 27-12t7-36V95zM214 308q28 23 67 23q34 0 54-20t20-50q0-29-17-47t-47-29l-20-8q-16-6-23-13t-7-18q0-14 11-22t29-8q28 0 49 14v-34q-22-12-52-12q-33 0-54 17t-21 46q0 25 15 41t44 26l20 7q20 7 30 17t10 24q0 17-12 27t-33 10q-33 0-62-23v-36z"/>
+                        <text x="350" y="360" text-anchor="middle" font-family="Inter, Arial" font-size="220" font-weight="800" fill="url(#g2)">JASA</text>
+                    </g>
+                </svg>
+            </a>
+            <nav class="nav">
+                <a data-i18n="nav_home" href="index.html" class="active">Inicio</a>
+                <a data-i18n="nav_about" href="about.html">Quiénes somos</a>
+                <a data-i18n="nav_contact" href="contact.html">Contacto</a>
+                <a data-i18n="nav_messages" href="messages.html">Mensajes</a>
+            </nav>
+            <div class="header-actions">
+                <select id="langSwitcher" aria-label="Language">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+                <span id="memberPill" class="pill" hidden>⭐ <span data-i18n="discount_applied">Descuento de miembro aplicado</span></span>
+                <button id="authButton" class="btn" data-i18n="auth_signin">Iniciar sesión</button>
+                <button id="addCardBtn" class="btn" hidden data-i18n="card_add">Agregar tarjeta</button>
+                <button id="cartButton" class="cart-button" aria-label="Cart">
+                    <span class="icon">🛒</span>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <h1 data-i18n="hero_title">Computadoras potentes al mejor precio</h1>
+                <p data-i18n="hero_sub">Explora laptops, desktops y accesorios seleccionados por expertos.</p>
+                <a href="#products" class="btn btn-primary" data-i18n="hero_cta">Ver productos</a>
+            </div>
+        </section>
+
+        <section class="products" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="products_title">Productos destacados</h2>
+                    <div class="filters">
+                        <label>
+                            <span data-i18n="filter_label">Ordenar:</span>
+                            <select id="sortSelect">
+                                <option value="popular" data-i18n="filter_popular">Populares</option>
+                                <option value="price_asc" data-i18n="filter_price_asc">Precio: menor a mayor</option>
+                                <option value="price_desc" data-i18n="filter_price_desc">Precio: mayor a menor</option>
+                            </select>
+                        </label>
+                        <div class="chips" id="categoryChips">
+                            <button class="chip active" data-cat="all" data-i18n="cat_all">Todo</button>
+                            <button class="chip" data-cat="computers" data-i18n="cat_computers">Computadoras</button>
+                            <button class="chip" data-cat="phones" data-i18n="cat_phones">Teléfonos</button>
+                            <button class="chip" data-cat="audio" data-i18n="cat_audio">Audio</button>
+                            <button class="chip" data-cat="accessories" data-i18n="cat_accessories">Accesorios</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="productGrid" class="grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> TechStore · <span data-i18n="footer_rights">Todos los derechos reservados</span></p>
+        </div>
+    </footer>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+        <div class="cart-header">
+            <h3>🛒 <span data-i18n="cart_title">Tu carrito</span></h3>
+            <button id="closeCart" class="icon-button" aria-label="Close">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="totals" style="display: grid; gap: 6px;">
+                <span data-i18n="cart_total">Total</span>:
+                <div id="discountRow" class="muted" hidden></div>
+                <strong id="cartTotal">$0.00</strong>
+            </div>
+            <div id="cardSelectWrap" class="muted" style="display:grid; gap:6px; margin-right:12px;">
+              <label id="cardSelectLabel" style="display:none;">
+                <span>Card</span>
+                <select id="cardSelect"></select>
+              </label>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn" data-i18n="cart_checkout">Proceder al pago</button>
+        </div>
+    </aside>
+
+    <div id="overlay" class="overlay" hidden></div>
+
+    <div id="authModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 data-i18n="auth_join_title">Crea tu cuenta</h3>
+          <button id="closeAuth" class="icon-button">✖</button>
+        </div>
+        <div class="modal-body">
+          <form id="authForm">
+            <label>
+              <span data-i18n="auth_name">Nombre</span>
+              <input id="authName" type="text" required placeholder="Nombre">
+            </label>
+            <label>
+              <span data-i18n="auth_email">Correo electrónico</span>
+              <input id="authEmail" type="email" required placeholder="Correo electrónico">
+            </label>
+            <label>
+              <span data-i18n="auth_password">Contraseña</span>
+              <input id="authPass" type="password" placeholder="********">
+            </label>
+            <button class="btn btn-primary" data-i18n="auth_submit" type="submit">Continuar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="cardModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 data-i18n="card_title">Nueva tarjeta</h3>
+          <button id="closeCard" class="icon-button">✖</button>
+        </div>
+        <div class="modal-body">
+          <form id="cardForm">
+            <label>
+              <span data-i18n="card_holder">Titular</span>
+              <input id="cardHolder" type="text" required placeholder="Nombre en la tarjeta">
+            </label>
+            <label>
+              <span data-i18n="card_number">Número de tarjeta</span>
+              <input id="cardNumber" inputmode="numeric" autocomplete="cc-number" required placeholder="4111 1111 1111 1111">
+            </label>
+            <label>
+              <span data-i18n="card_exp">Expiración (MM/AA)</span>
+              <input id="cardExp" inputmode="numeric" autocomplete="cc-exp" required placeholder="12/28">
+            </label>
+            <label>
+              <span data-i18n="card_cvc">CVC</span>
+              <input id="cardCvc" inputmode="numeric" autocomplete="cc-csc" required placeholder="123">
+            </label>
+            <button class="btn btn-primary" data-i18n="card_save" type="submit">Guardar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <button id="chatLauncher" class="chat-launcher">🤖</button>
+    <div id="chatbot" class="chatbot" hidden>
+      <div class="chat-head"><strong>JASA Bot</strong><span></span><div style="display:flex;gap:8px;"><button id="toggleSettings" class="icon-button" title="Settings">⚙</button><button id="clearChat" class="icon-button" title="Clear">🗑</button><button id="closeChat" class="icon-button">✖</button></div></div>
+      <div id="chatBody" class="chat-body"></div>
+      <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="Pregunta algo... / Ask me...">
+        <button id="sendChat" class="btn btn-primary">→</button>
+      </div>
+      <div id="chatSettings" class="chat-settings">
+        <form id="aiSettingsForm">
+          <label>
+            <span>API Key</span>
+            <input id="aiKey" type="password" placeholder="sk-..." value="">
+          </label>
+          <label>
+            <span>Model</span>
+            <input id="aiModel" type="text" placeholder="gpt-4o-mini">
+          </label>
+          <label>
+            <span>Base URL</span>
+            <input id="aiBase" type="text" placeholder="https://api.openai.com">
+          </label>
+          <button class="btn" type="submit">Guardar</button>
+        </form>
+      </div>
+    </div>
+</body>
+</html>
+
+

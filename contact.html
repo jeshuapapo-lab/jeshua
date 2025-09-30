@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title_contact">JASA Store - Contacto</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/logo Jeshua.png">
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/app.js"></script>
+    <script defer src="js/pages/contact.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">
+                <svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" aria-label="JASA logo"><defs><linearGradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0e63ff"/><stop offset="1" stop-color="#1b2b6f"/></linearGradient></defs><g transform="translate(0,0) scale(0.28)"><path fill="url(#g2)" d="M145 95h40v140q0 35-19 56q-19 22-53 22q-16 0-30-4v-35q13 5 28 5q20 0 27-12t7-36V95zM214 308q28 23 67 23q34 0 54-20t20-50q0-29-17-47t-47-29l-20-8q-16-6-23-13t-7-18q0-14 11-22t29-8q28 0 49 14v-34q-22-12-52-12q-33 0-54 17t-21 46q0 25 15 41t44 26l20 7q20 7 30 17t10 24q0 17-12 27t-33 10q-33 0-62-23v-36z"/><text x="350" y="360" text-anchor="middle" font-family="Inter, Arial" font-size="220" font-weight="800" fill="url(#g2)">JASA</text></g></svg>
+                <svg aria-hidden="true" width="0" height="0"></svg>
+            </a>
+            <nav class="nav">
+                <a data-i18n="nav_home" href="index.html">Inicio</a>
+                <a data-i18n="nav_about" href="about.html">Quiénes somos</a>
+                <a data-i18n="nav_contact" href="contact.html" class="active">Contacto</a>
+                <a data-i18n="nav_messages" href="messages.html">Mensajes</a>
+            </nav>
+            <div class="header-actions">
+                <select id="langSwitcher" aria-label="Language">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+                <span id="memberPill" class="pill" hidden>⭐ <span data-i18n="discount_applied">Descuento de miembro aplicado</span></span>
+                <button id="authButton" class="btn" data-i18n="auth_signin">Iniciar sesión</button>
+                <button id="addCardBtn" class="btn" hidden data-i18n="card_add">Agregar tarjeta</button>
+                <button id="cartButton" class="cart-button" aria-label="Cart">
+                    <span class="icon">🛒</span>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" style="padding: 28px 0; display: grid; gap: 12px; max-width: 720px;">
+            <h1 data-i18n="contact_title">Contacto</h1>
+            <p class="muted" data-i18n="contact_desc">Déjanos un mensaje y te responderemos pronto.</p>
+
+            <form id="contactForm">
+                <label>
+                    <span data-i18n="contact_name">Nombre</span>
+                    <input type="text" id="name" required placeholder="Nombre">
+                </label>
+                <label>
+                    <span data-i18n="contact_email">Correo electrónico</span>
+                    <input type="email" id="email" required placeholder="Correo electrónico">
+                </label>
+                <label>
+                    <span data-i18n="contact_message">Mensaje</span>
+                    <textarea id="message" rows="5" required placeholder="Mensaje"></textarea>
+                </label>
+                <button class="btn btn-primary" type="submit" data-i18n="contact_send">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> JASA Store · <span data-i18n="footer_rights">Todos los derechos reservados</span></p>
+        </div>
+    </footer>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+        <div class="cart-header">
+            <h3>🛒 <span data-i18n="cart_title">Tu carrito</span></h3>
+            <button id="closeCart" class="icon-button" aria-label="Close">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="totals">
+                <span data-i18n="cart_total">Total</span>:
+                <strong id="cartTotal">$0.00</strong>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn" data-i18n="cart_checkout">Proceder al pago</button>
+        </div>
+    </aside>
+    <div id="overlay" class="overlay" hidden></div>
+    <div id="authModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 data-i18n="auth_join_title">Crea tu cuenta</h3>
+          <button id="closeAuth" class="icon-button">✖</button>
+        </div>
+        <div class="modal-body">
+          <form id="authForm">
+            <label>
+              <span data-i18n="auth_name">Nombre</span>
+              <input id="authName" type="text" required placeholder="Nombre">
+            </label>
+            <label>
+              <span data-i18n="auth_email">Correo electrónico</span>
+              <input id="authEmail" type="email" required placeholder="Correo electrónico">
+            </label>
+            <label>
+              <span data-i18n="auth_password">Contraseña</span>
+              <input id="authPass" type="password" placeholder="********">
+            </label>
+            <button class="btn btn-primary" data-i18n="auth_submit" type="submit">Continuar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="cardModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 data-i18n="card_title">Nueva tarjeta</h3>
+          <button id="closeCard" class="icon-button">✖</button>
+        </div>
+        <div class="modal-body">
+          <form id="cardForm">
+            <label>
+              <span data-i18n="card_holder">Titular</span>
+              <input id="cardHolder" type="text" required placeholder="Nombre en la tarjeta">
+            </label>
+            <label>
+              <span data-i18n="card_number">Número de tarjeta</span>
+              <input id="cardNumber" inputmode="numeric" autocomplete="cc-number" required placeholder="4111 1111 1111 1111">
+            </label>
+            <label>
+              <span data-i18n="card_exp">Expiración (MM/AA)</span>
+              <input id="cardExp" inputmode="numeric" autocomplete="cc-exp" required placeholder="12/28">
+            </label>
+            <label>
+              <span data-i18n="card_cvc">CVC</span>
+              <input id="cardCvc" inputmode="numeric" autocomplete="cc-csc" required placeholder="123">
+            </label>
+            <button class="btn btn-primary" data-i18n="card_save" type="submit">Guardar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+</body>
+</html>
+
+
